@@ -1,0 +1,48 @@
+/* =========================================================
+   SCRIPT.JS — AGEN PORTOFOLIO
+   ========================================================= */
+
+// ===== ANIMASI SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('active');
+      }, i * 120);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .reveal-kiri, .reveal-kanan')
+  .forEach(el => observer.observe(el));
+
+// ===== EFEK ASAP BERGERAK MENGIKUTI KURSOR =====
+const asap1 = document.querySelector('.asap-1');
+const asap2 = document.querySelector('.asap-2');
+
+window.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 30;
+  const y = (e.clientY / window.innerHeight - 0.5) * 30;
+
+  if (asap1) asap1.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px)`;
+  if (asap2) asap2.style.transform = `translate(${-x * 0.3}px, ${-y * 0.3}px)`;
+}, { passive: true });
+
+// ===== NAVIGASI AKTIF SAAT SCROLL =====
+const sections = document.querySelectorAll('section, header');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    const top = sec.offsetTop - 150;
+    if (window.scrollY >= top) current = sec.id;
+  });
+
+  navLinks.forEach(link => {
+    link.style.color = link.getAttribute('href') === `#${current}`
+      ? 'var(--putih)'
+      : '';
+  });
+}, { passive: true });
